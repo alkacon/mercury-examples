@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import postcssUrlRewrite from 'postcss-urlrewrite';
+import fs from 'fs';
 
 let env = {};
 const viteEnvFile = process.env.OPENCMS_VITEENV ? process.env.OPENCMS_VITEENV : './vite.env.js';
@@ -46,11 +47,11 @@ function toArray(val) {
     return Array.isArray(val) ? val : [val];
 }
 
-const openCmsServer = getEnvValue('OPENCMS_SERVER', true);
+const opencmsServer = getEnvValue('OPENCMS_SERVER', true);
 const viteSecret = getEnvValue('OPENCMS_VITE_SECRET', true);
-const openCmsSite = getEnvValue('OPENCMS_SITE');
 const workspacePath =  getEnvValue('OPENCMS_WORKSPACE');
 const viteRoot = getEnvValue('OPENCMS_VITE_ROOT') || './';
+const opencmsSite = getEnvValue('OPENCMS_SITE');
 const repositories = toArray(getEnvValue('OPENCMS_REPOSITORIES') || 'mercury-template');
 const mercuryScssSrc = getEnvValue('OPENCMS_MERCURY_SCSS');
 const mercuryJsSrc = getEnvValue('OPENCMS_MERCURY_JS');
@@ -58,8 +59,9 @@ const viteAdditionalPrefixes = toArray(getEnvValue('OPENCMS_VITE_PREFIX'));
 const viteAdditionalCss = toArray(getEnvValue('OPENCMS_VITE_ADD_CSS'));
 const viteAdditionalJs = toArray(getEnvValue('OPENCMS_VITE_ADD_JS'));
 const viteReplaceCustom = getEnvValue('OPENCMS_VITE_REPLACE_CUSTOM');
-const aliasAddition = toArray(getEnvValue('OPENCMS_VITE_ALIASES'));
+const aliasAdditions = toArray(getEnvValue('OPENCMS_VITE_ALIASES'));
 const fontAddition = toArray(getEnvValue('OPENCMS_VITE_FONTS'));
+const localAssets = toArray(getEnvValue('OPENCMS_VITE_LOCAL_ASSETS'));
 
 const viteMercuryJsDir = mercuryJsSrc ? mercuryJsSrc.substring(0, mercuryJsSrc.lastIndexOf('/')) : null;
 
@@ -84,20 +86,22 @@ const viteCustomReplaceRules = viteReplaceCustom ? [{
 }] : [];
 const viteCustomPrefixes = viteReplaceCustom ? [customCssPrefix, customJsPrefix] : [];
 
-const defaultVitePrefixes = ['/vite/dist', '/@fs', '/@vite', '/scss/']
+const defaultVitePrefixes = ['/@fs', '/@vite', '/scss/']
 if (viteMercuryJsDir) defaultVitePrefixes.push(viteMercuryJsDir);
 
-const vitePrefixes = [...new Set([...defaultVitePrefixes, ...viteAdditionalPrefixes, ...viteCustomPrefixes])];
+const viteRepoPrefixes = repositories.map(repo => `/@${repo}`);
+
+const vitePrefixes = [...new Set([...defaultVitePrefixes, ...viteRepoPrefixes, ...viteAdditionalPrefixes, ...viteCustomPrefixes])];
 
 const startupMessage = {
     name: 'opencms-vite-startup',
     config(config) {
-                                          log.info(`OpenCms Server   ➜ \x1b[1m\x1b[33m${openCmsServer}`);
+                                          log.info(`OpenCms Server   ➜ \x1b[1m\x1b[33m${opencmsServer}`);
         if (workspacePath)                log.info(`User Workspace   ➜ \x1b[1m\x1b[33m${workspacePath}`);
         if (repositories.length > 0)      log.info(`Repositories     ➜ \x1b[32m${repositories.join(', ')}`);
         if (viteEnvFile)                  log.info(`Vite Env File    ➜ \x1b[32m${viteEnvFile}`);
                                           log.info(`Vite Root        ➜ \x1b[32m${viteRoot}`);
-        if (openCmsSite)                  log.info(`OpenCms Site     ➜ \x1b[32m${openCmsSite}`);
+        if (opencmsSite)                  log.info(`OpenCms Site     ➜ \x1b[32m${opencmsSite}`);
         if (viteReplaceCustom)            log.info(`Customs replaced ➜ \x1b[35m${viteReplaceCustom}`);
         if (mercuryScssSrc)               log.info(`Mercury SCSS     ➜ \x1b[35m${mercuryScssSrc}`);
         if (mercuryJsSrc)                 log.info(`Mercury JS       ➜ \x1b[35m${mercuryJsSrc}`);
@@ -106,10 +110,58 @@ const startupMessage = {
     }
 };
 
+const contentTypeMappings = [
+    { ext: '.css', type: 'text/css' },
+    { ext: '.js', type: 'application/javascript' },
+    { ext: '.json', type: 'application/json' },
+    { ext: '.svg', type: 'image/svg+xml' },
+    { ext: '.woff2', type: 'font/woff2' },
+    { ext: '.woff', type: 'font/woff' },
+    { ext: '.ttf', type: 'font/ttf' },
+    { ext: '.eot', type: 'application/vnd.ms-fontobject' },
+    { ext: '.otf', type: 'font/otf' }
+];
+
+const handleLocaleAssets = {
+    name: 'opencms-vite-handle-local-assets',
+    configureServer(server) {
+        localAssets.forEach(mapping => {
+            if (mapping.realPath) {
+                server.watcher.add(mapping.realPath);
+            }
+        });
+        server.watcher.on('change', (file) => {
+            if (localAssets.some(mapping => mapping.realPath === file)) {
+                server.ws.send({ type: 'full-reload' });
+            }
+        });
+        server.middlewares.use((req, res, next) => {
+            const mapping = localAssets.find(m => req.url && req.url.startsWith(m.url));
+            if (mapping) {
+                fs.readFile(mapping.realPath, (err, data) => {
+                    if (err) {
+                        res.statusCode = 404;
+                        res.end('Not found');
+                    } else {
+                        // Content-Type anhand der Dateiendung bestimmen
+                        const ext = mapping.realPath.substring(mapping.realPath.lastIndexOf('.')).toLowerCase();
+                        const ct = (contentTypeMappings.find(m => m.ext === ext) || {type: 'application/octet-stream'}).type;
+                        res.setHeader('Content-Type', ct);
+                        res.end(data);
+                    }
+                });
+                return; // handled
+            }
+            next();
+        });
+    }
+}
+
 export default defineConfig({
     root: viteRoot,
     plugins: [
-        startupMessage
+        startupMessage,
+        handleLocaleAssets
     ],
     css: {
         devSourcemap: true,
@@ -134,14 +186,20 @@ export default defineConfig({
     resolve: {
         alias: [
             ...((workspacePath && (repositories.length > 0))
-                ? repositories.map(repo => ({
-                    find: new RegExp(`^${repo}/`),
-                    replacement: `${workspacePath}/${repo}/`
-                }))
+                ? repositories.flatMap(repo => ([
+                    {
+                        find: new RegExp(`^${repo}/`),
+                        replacement: `${workspacePath}/${repo}/`
+                    },
+                    {
+                        find: new RegExp(`^/@${repo}/`),
+                        replacement: `${workspacePath}/${repo}/`
+                    }
+                ]))
                 : []
             ),
             ...(viteCustomReplaceRules),
-            ...(aliasAddition)
+            ...(aliasAdditions)
         ]
     },
     server: {
@@ -151,7 +209,7 @@ export default defineConfig({
         },
         proxy: {
             '^/': {
-                target: openCmsServer,
+                target: opencmsServer,
                 changeOrigin: true,
                 bypass: (req) => {
                     if (
@@ -167,8 +225,8 @@ export default defineConfig({
                     // Set "Vite" headers for the request to OpenCms
                     proxy.on('proxyReq', (proxyReq, req, res, options) => {
                         proxyReq.setHeader('X-Vite-Secret', viteSecret);
-                        if (openCmsSite) {
-                            proxyReq.setHeader('X-Vite-OpenCms-Site', openCmsSite);
+                        if (opencmsSite) {
+                            proxyReq.setHeader('X-Vite-OpenCms-Site', opencmsSite);
                         }
                         if (viteReplaceCustom) {
                             proxyReq.setHeader('X-Vite-Replace-Custom', 'true');
