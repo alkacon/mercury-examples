@@ -3,11 +3,19 @@ import postcssUrlRewrite from 'postcss-urlrewrite';
 import fs from 'fs';
 
 let env = {};
-const viteEnvFile = process.env.OPENCMS_VITEENV ? process.env.OPENCMS_VITEENV : './vite.env.js';
+const defaultViteEnvFile = './vite.env.js';
+const viteEnvFile = fs.existsSync(defaultViteEnvFile)
+    ? defaultViteEnvFile
+    : (process.env.OPENCMS_VITEENV || defaultViteEnvFile);
 try {
     env = require(viteEnvFile);
 } catch (e) {
-    env = {};
+    if (e.code === 'MODULE_NOT_FOUND' && e.message.includes(viteEnvFile)) {
+        env = {};
+    } else {
+        console.error(`Error reading ${viteEnvFile}:`, e);
+        process.exit(2);
+    }
 }
 
 const log = {
@@ -58,7 +66,7 @@ const mercuryJsSrc = getEnvValue('OPENCMS_MERCURY_JS');
 const viteAdditionalPrefixes = toArray(getEnvValue('OPENCMS_VITE_PREFIX'));
 const viteAdditionalCss = toArray(getEnvValue('OPENCMS_VITE_ADD_CSS'));
 const viteAdditionalJs = toArray(getEnvValue('OPENCMS_VITE_ADD_JS'));
-const viteReplaceCustom = getEnvValue('OPENCMS_VITE_REPLACE_CUSTOM');
+const viteReplaceCustom = getEnvValue('OPENCMS_VITE_REPLACE_CUSTOM', true);
 const aliasAdditions = toArray(getEnvValue('OPENCMS_VITE_ALIASES'));
 const fontAddition = toArray(getEnvValue('OPENCMS_VITE_FONTS'));
 const localAssets = toArray(getEnvValue('OPENCMS_VITE_LOCAL_ASSETS'));
@@ -177,6 +185,7 @@ export default defineConfig({
                 postcssUrlRewrite({
                     rules: [
                         { from: '../fonts/', to: '/system/modules/alkacon.mercury.theme/fonts/' },
+                        { from: '/mercury-template/template-src/scss/fonts/', to: '/system/modules/alkacon.mercury.theme/fonts/' },
                         ...(fontAddition)
                     ]
                 })
