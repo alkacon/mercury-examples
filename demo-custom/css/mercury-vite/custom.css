@@ -1,0 +1,10 @@
+.my-special-css,
+.my-js-demo {
+    background-color: lightcyan;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.my-js-demo {
+    background-color: lavender;
+}
