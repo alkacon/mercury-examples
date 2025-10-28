@@ -1,6 +1,6 @@
 {
   "version": "20.0.0",
-  "name": "demo-custom",
+  "name": "demo-css",
   "description": "A mimimal Vite configuration for the Alkacon Mercury template for OpenCms.",
   "author": "Alkacon Software GmbH & Co. KG - http://www.alkacon.com",
   "license": "AGPL-3.0",
@@ -9,7 +9,6 @@
     "npm": "^11.6.2",
     "postcss": "^8.5.6",
     "postcss-urlrewrite": "^0.3.0",
-    "sass": "1.77.8",
     "vite": "^7.1.9"
   },
   "scripts": {
