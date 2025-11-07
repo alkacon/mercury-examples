@@ -1,0 +1,94 @@
+/**
+ * This program is part of the OpenCms Mercury Template.
+ *
+ * Copyright (c) Alkacon Software GmbH & Co. KG (http://www.alkacon.com)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+/**********
+ * Theme file: theme-demo.scss
+ */
+
+// Force WCAG contrast usage for texts
+$text-use-wcag-contrast:       true !default;
+
+// Main theme colors
+$main-theme:                    #663399 !default; // purple
+$main-theme-hover:              #9c64b8 !default; // lighter purple
+
+// Color definitions
+$white:                         #fff !default;
+$grey:                          #a8adb4 !default;
+$grey-dark:                     #717781 !default;
+$grey-darker:                   #5a6069 !default;
+$grey-light:                    #ddd !default;
+$grey-lighter:                  #f7f7f7 !default;
+$black:                         #000 !default;
+$purple-dark:                   #330066 !default;
+$purple-darker:                 #190049 !default;
+
+// Page body
+$body-bg:                       white !default;
+
+// Font settings
+$font-family-base:              "IBM Plex Sans";
+$font-family-headings:          $font-family-base !default;
+
+$font-weight-base:              300 !default;
+$font-weight-bold:              600 !default;
+$font-weight-headings:          $font-weight-bold !default;
+$font-size-base:                1.6rem !default;
+$font-size-headings:            2.2rem !default;
+$font-style-headings:           normal !default;
+
+// Main text colors
+$text-light:                    $white !default;
+$text-dark:                     #555 !default;
+$headings-color:                $main-theme !default;
+
+// Navigation
+$nav-header-font-family:        $font-family-headings !default;
+$nav-breadcrumb-padding:        5px 0 !default;
+$nav-menu-font-weight:          300 !default;
+$nav-menu-entry-border-bottom:  none !default;
+$nav-menu-border:               solid 1px $main-theme !default;
+$nav-side-border-radius:        0 !default;
+$nav-side-font-weight:          400 !default;
+$nav-text:                      $grey-darker !default;
+$nav-breadcrumb-bg:             $grey-lighter !default;
+
+// Navigation layout settings
+$nav-header-show-arrows:        true !default;
+$nav-mobile-show-box:           true !default;
+$nav-mobile-position:           right !default;
+$nav-mobile-side-content-move:  true !default;
+
+$nav-header-ver-padding:        5px !default;
+
+// Footer
+$foot-top-bg-color:             $purple-darker;
+$foot-sub-bg-color:             $grey-lighter !default;
+
+$social-links-bg:               $grey-light !default;
+$social-links-color:            $text-dark !default;
+$social-links-size:             1.5rem !default;
+
+// Border radiuses
+$default-border-radius:         3px !default;
+$btn-border-radius:             2px !default;
+
+
+// Import the main Mercury stuff
+@import '../../imports-demo';

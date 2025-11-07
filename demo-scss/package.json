@@ -1,0 +1,60 @@
+{
+  "version": "20.0.0",
+  "name": "demo-scss",
+  "description": "The Alkacon Mercury template for OpenCms - SCSS development examples.",
+  "author": "Alkacon Software GmbH & Co. KG - http://www.alkacon.com",
+  "license": "AGPL-3.0",
+  "private": true,
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "clean-css": "^5.3.3",
+    "clean-css-cli": "^5.6.3",
+    "copyfiles": "^2.4.1",
+    "del-cli": "^7.0.0",
+    "glob": "^11.0.3",
+    "make-dir-cli": "4.0.0",
+    "minimist": "^1.2.8",
+    "nodemon": "^3.1.10",
+    "npm": "^11.4.1",
+    "npm-run-all2": "^8.0.4",
+    "postcss": "^8.5.5",
+    "postcss-cli": "^11.0.1",
+    "postcss-urlrewrite": "^0.3.0",
+    "sass": "1.77.8",
+    "uglify-js": "^3.19.3",
+    "vite": "^7.1.9"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "config": {
+    "basedir": "../../mercury-template",
+    "templateThemeVfsDir": "/system/modules/alkacon.mercury.theme"
+  },
+  "nodemonConfig": {
+    "delay": "1000"
+  },
+  "scripts": {
+    "vite-proxy": "vite",
+    "debug-vite-proxy": "DEBUG=vite:* vite",
+    "css:demo": "npm run     --silent cssg:all    --xsrcdir=template-src/scss/themes/demo     --xbuilddir=build/npm/demo     --xdeploydir=/system/modules/alkacon.mercury.template.examples/css",
+    "watch:demo": "npm run --silent wat:all --xgenscript=css:demo",
+    "dist": "npm-run-all css js",
+    "css": "npm-run-all css:*",
+    "cssg:all": "npm-run-all cssg:echo cssg:clean cssg:sass cssg:postcss cssg:minify cssg:deploy",
+    "cssx:all": "npm-run-all cssg:echo cssg:clean cssx:sass cssg:postcss cssg:minify cssg:deploy",
+    "cssg:echo": "node ./npm_scripts/echo.js \"\u001b[0m\n\n##### \u001b[36;1mGenerating from: \u001b[31;1m$npm_config_xsrcdir\u001b[0m #####\n\nBuild dir :  \u001b[33m$npm_config_xbuilddir\u001b[0m\nMount dir :  \u001b[33m${OCMOUNT}\u001b[0m\nDeploy dir:  \u001b[33m$npm_config_xdeploydir\u001b[0m\"",
+    "cssg:clean": "del-cli $npm_config_xbuilddir/1_processed/* $npm_config_xbuilddir/2_postcssed/* $npm_config_xbuilddir/3_minified/*",
+    "cssg:sass": "sass --source-map --embed-sources --stop-on-error --load-path='../' $npm_config_xsrcdir:$npm_config_xbuilddir/1_processed/$npm_config_xbuildfile",
+    "cssx:sass": "node ./npm_scripts/scss-compile.js --inputFile $npm_config_xsrcdir/$npm_config_xsrcfile.src.css --outputFile $npm_config_xbuilddir/1_processed/$npm_config_xsrcfile.css",
+    "cssg:postcss": "postcss --config ./npm_scripts/postcss.config.js $npm_config_xbuilddir/1_processed/*.css --dir $npm_config_xbuilddir/2_postcssed",
+    "cssg:minify": "node ./npm_scripts/cleancss.js --cleancss --inputDir $npm_config_xbuilddir/2_postcssed/ --outputDir $npm_config_xbuilddir/3_minified",
+    "cssx:prepare": "copyfiles $npm_config_xsrcdir/$npm_config_xsrcfile.src.css $npm_config_xsrcdir/$npm_config_xsrcfile.scss",
+    "cssg:deploy": "copyfiles -f -V $npm_config_xbuilddir/3_minified/* ${OCMOUNT}/$npm_config_xdeploydir",
+    "cssg:deploy-cssonly": "copyfiles -f -V $npm_config_xbuilddir/3_minified/*.css ${OCMOUNT}/$npm_config_xdeploydir",
+    "cssg:addsrc": "npm-run-all cssg:all cssg:addsrc-deploy",
+    "cssg:addsrc-deploy": "copyfiles -f -V $npm_config_xbuilddir/$npm_config_xtheme/2_postcssed/*.css* ${OCMOUNT}/$npm_config_xdeploydir"
+  }
+}
