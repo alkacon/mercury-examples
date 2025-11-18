@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<export>
+	<info>
+		<infoproject>Offline</infoproject>
+		<export_version>10</export_version>
+	</info>
+	<module>
+		<name>alkacon.mercury.template.examples</name>
+		<nicename><![CDATA[Mercury template: Example pages]]></nicename>
+		<group>Mercury template</group>
+		<class/>
+		<import-site>/sites/default</import-site>
+		<export-mode name="reduced"/>
+		<description><![CDATA[The OpenCms Mercury template example pages demonstrate enhanced Mercury functionality.]]></description>
+		<version>20.0.1</version>
+		<autoincrement>true</autoincrement>
+		<authorname><![CDATA[Alkacon Software GmbH & Co. KG]]></authorname>
+		<authoremail/>
+		<datecreated/>
+		<userinstalled/>
+		<dateinstalled/>
+		<dependencies>
+			<dependency name="alkacon.mercury.template" version="20.0.0"/>
+			<dependency name="alkacon.mercury.theme" version="20.0.0"/>
+			<dependency name="alkacon.mercury.template.democontents" version="20.0.0"/>
+		</dependencies>
+		<exportpoints/>
+		<resources>
+			<resource uri="/mercury-examples/"/>
+			<resource uri="/system/modules/alkacon.mercury.template.examples/"/>
+		</resources>
+		<excluderesources/>
+		<parameters/>
+	</module>
+	<files>
+		<file>
+			<destination>mercury-examples</destination>
+			<type>subsitemap</type>
+			<uuidstructure>391def47-af21-11f0-ab05-0242ac11002b</uuidstructure>
+			<datecreated>Wed, 22 Oct 2025 08:29:27 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>NavPos</name>
+					<value><![CDATA[2.0]]></value>
+				</property>
+				<property>
+					<name>NavText</name>
+					<value><![CDATA[Examples]]></value>
+				</property>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Examples]]></value>
+				</property>
+				<property>
+					<name>default-file</name>
+					<value><![CDATA[##navigation_level_folder##]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/index.html</source>
+			<destination>mercury-examples/index.html</destination>
+			<type>htmlredirect</type>
+			<uuidstructure>ca9f14a4-af21-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>ca9f14a5-af21-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:33:31 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Redirect to first page in navigation]]></value>
+				</property>
+				<property>
+					<name>locale-available</name>
+					<value><![CDATA[en]]></value>
+				</property>
+				<property>
+					<name>search.exclude</name>
+					<value><![CDATA[all]]></value>
+				</property>
+				<property type="shared">
+					<name>template-elements</name>
+					<value><![CDATA[/system/modules/org.opencms.ade.sitemap/pages/redirect-detail.jsp]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>mercury-examples/.content</destination>
+			<type>content_folder</type>
+			<uuidstructure>679bcaa2-af21-11f0-ab05-0242ac11002b</uuidstructure>
+			<datecreated>Wed, 22 Oct 2025 08:30:45 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/.config</source>
+			<destination>mercury-examples/.content/.config</destination>
+			<type>sitemap_config</type>
+			<uuidstructure>679c3fd4-af21-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>679c3fd5-af21-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:30:45 GMT</datecreated>
+			<flags>512</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Sitemap configuration file]]></value>
+				</property>
+				<property>
+					<name>locale</name>
+					<value><![CDATA[en]]></value>
+				</property>
+				<property>
+					<name>locale-available</name>
+					<value><![CDATA[en]]></value>
+				</property>
+				<property>
+					<name>search.exclude</name>
+					<value><![CDATA[all]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>mercury-examples/.content/section-m</destination>
+			<type>folder</type>
+			<uuidstructure>2677ffd7-af23-11f0-ab05-0242ac11002b</uuidstructure>
+			<datecreated>Wed, 22 Oct 2025 08:43:15 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00001.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00001.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>2678c329-af23-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>2678c32a-af23-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:43:15 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo: Custom styles and scripts examples]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00002.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00002.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>a6bf8cff-af24-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>a6bf8d00-af24-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:53:59 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo: Usage of custom CSS]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00003.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00003.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>f88563d8-af24-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>f88563d9-af24-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:56:17 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo: Content with customized CSS formatting]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00004.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00004.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>a2e7663d-af25-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>a2e7663e-af25-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 09:01:03 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo: Embed custom JavaScript]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00005.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00005.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>fbed785f-af25-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>fbed7860-af25-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 09:03:32 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo: Content with special JavaScript action]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00006.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00006.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>93e98525-b4aa-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>93e98526-b4aa-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Wed, 29 Oct 2025 09:35:16 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Theme demo: Theme SCSS]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00007.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00007.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>d57a7e92-b4aa-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>d57a7e93-b4aa-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Wed, 29 Oct 2025 09:37:06 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Theme demo: Example icon box]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/.content/section-m/cs_00008.xml</source>
+			<destination>mercury-examples/.content/section-m/cs_00008.xml</destination>
+			<type>m-section</type>
+			<uuidstructure>675b76fe-b4ab-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>675b76ff-b4ab-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Wed, 29 Oct 2025 09:41:11 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Theme demo: Example content with image]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>mercury-examples/custom-demo</destination>
+			<type>subsitemap</type>
+			<uuidstructure>dd389611-af21-11f0-ab05-0242ac11002b</uuidstructure>
+			<datecreated>Wed, 22 Oct 2025 08:34:02 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>NavPos</name>
+					<value><![CDATA[1.0]]></value>
+				</property>
+				<property>
+					<name>NavText</name>
+					<value><![CDATA[Custom CSS/JS demo]]></value>
+				</property>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/custom-demo/custom.css</source>
+			<destination>mercury-examples/custom-demo/custom.css</destination>
+			<type>plain</type>
+			<uuidstructure>4cddd347-af22-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>4cddd348-af22-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:37:10 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/custom-demo/custom.js</source>
+			<destination>mercury-examples/custom-demo/custom.js</destination>
+			<type>plain</type>
+			<uuidstructure>5721156e-af22-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>5721156f-af22-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:37:27 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom JavaScript]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/custom-demo/index.html</source>
+			<destination>mercury-examples/custom-demo/index.html</destination>
+			<type>containerpage</type>
+			<uuidstructure>dd3a6ad6-af21-11f0-ab05-0242ac11002b</uuidstructure>
+			<uuidresource>dd3a6ad7-af21-11f0-ab05-0242ac11002b</uuidresource>
+			<datecreated>Wed, 22 Oct 2025 08:34:02 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Custom CSS/JS demo]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>mercury-examples/custom-demo/.content</destination>
+			<type>content_folder</type>
+			<uuidstructure>809e88d2-b334-11f0-aab5-0242ac11002b</uuidstructure>
+			<datecreated>Mon, 27 Oct 2025 12:57:32 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/custom-demo/.content/.config</source>
+			<destination>mercury-examples/custom-demo/.content/.config</destination>
+			<type>sitemap_config</type>
+			<uuidstructure>80a4f185-b334-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>80a4f186-b334-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Mon, 27 Oct 2025 12:57:32 GMT</datecreated>
+			<flags>512</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Sitemap configuration file]]></value>
+				</property>
+				<property>
+					<name>locale</name>
+					<value><![CDATA[en]]></value>
+				</property>
+				<property>
+					<name>locale-available</name>
+					<value><![CDATA[en]]></value>
+				</property>
+				<property>
+					<name>search.exclude</name>
+					<value><![CDATA[all]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>mercury-examples/theme-demo</destination>
+			<type>subsitemap</type>
+			<uuidstructure>0e63db3c-b3d0-11f0-aab5-0242ac11002b</uuidstructure>
+			<datecreated>Tue, 28 Oct 2025 07:31:02 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>NavPos</name>
+					<value><![CDATA[10.0]]></value>
+				</property>
+				<property>
+					<name>NavText</name>
+					<value><![CDATA[Theme demo]]></value>
+				</property>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Theme demo]]></value>
+				</property>
+				<property>
+					<name>mercury.theme</name>
+					<value><![CDATA[/system/modules/alkacon.mercury.template.examples/css/theme-demo.min.css]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>mercury-examples/theme-demo/index.html</source>
+			<destination>mercury-examples/theme-demo/index.html</destination>
+			<type>containerpage</type>
+			<uuidstructure>37434419-b3d0-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>3743441a-b3d0-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Tue, 28 Oct 2025 07:32:11 GMT</datecreated>
+			<flags>0</flags>
+			<properties>
+				<property>
+					<name>Title</name>
+					<value><![CDATA[Theme demo]]></value>
+				</property>
+			</properties>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>system</destination>
+			<type>folder</type>
+			<properties/>
+		</file>
+		<file>
+			<destination>system/modules</destination>
+			<type>folder</type>
+			<properties/>
+		</file>
+		<file>
+			<destination>system/modules/alkacon.mercury.template.examples</destination>
+			<type>folder</type>
+			<uuidstructure>501dd653-b3cf-11f0-aab5-0242ac11002b</uuidstructure>
+			<datecreated>Tue, 28 Oct 2025 07:25:43 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<destination>system/modules/alkacon.mercury.template.examples/css</destination>
+			<type>folder</type>
+			<uuidstructure>5d51f6d8-b3cf-11f0-aab5-0242ac11002b</uuidstructure>
+			<datecreated>Tue, 28 Oct 2025 07:26:05 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>system/modules/alkacon.mercury.template.examples/css/theme-demo.min.css</source>
+			<destination>system/modules/alkacon.mercury.template.examples/css/theme-demo.min.css</destination>
+			<type>plain</type>
+			<uuidstructure>c4b258db-b3cf-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>c4b258dc-b3cf-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Tue, 28 Oct 2025 07:28:58 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+		<file>
+			<source>system/modules/alkacon.mercury.template.examples/css/theme-demo.min.css.map</source>
+			<destination>system/modules/alkacon.mercury.template.examples/css/theme-demo.min.css.map</destination>
+			<type>plain</type>
+			<uuidstructure>c4fbbded-b3cf-11f0-aab5-0242ac11002b</uuidstructure>
+			<uuidresource>c4fbbdee-b3cf-11f0-aab5-0242ac11002b</uuidresource>
+			<datecreated>Tue, 28 Oct 2025 07:28:59 GMT</datecreated>
+			<flags>0</flags>
+			<properties/>
+			<relations/>
+			<accesscontrol/>
+		</file>
+	</files>
+</export>

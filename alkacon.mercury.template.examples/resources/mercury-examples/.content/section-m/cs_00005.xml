@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ContentSectionData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="opencms://system/modules/alkacon.mercury.template/schemas/section.xsd">
+  <ContentSection language="en">
+    <Title><![CDATA[Content with special JavaScript action]]></Title>
+    <Text name="Text0">
+      <links>
+        <link name="link0" internal="true" type="A">
+          <target><![CDATA[/sites/alkacon/mercury-doku/en/resources/basics/preview-mode/]]></target>
+          <uuid>9d1cf462-7e71-11f0-b05a-0242ac11002b</uuid>
+        </link>
+      </links>
+      <content><![CDATA[<p>This content has been assigned the special CSS modification <strong>my-js-demo </strong>in the element settings.</p>
+<p>In the JavaScript file <code>/mercury-examples/custom-demo/custom.js</code>, this selector is used to change the background color of the element when the mouse is moved into or out of this element.</p>
+<p><em>Note: this demo does not work properly in the page editor, but only in the activated <a href="%(link0)" target="_blank" rel="noopener">preview mode</a> of the page.</em></p>]]></content>
+    </Text>
+    <Link>
+      <Text><![CDATA[Show Javascript file]]></Text>
+      <URI>
+        <link internal="true" type="WEAK">
+          <target><![CDATA[/sites/default/mercury-examples/custom-demo/custom.js]]></target>
+          <uuid>5721156e-af22-11f0-ab05-0242ac11002b</uuid>
+        </link>
+      </URI>
+      <NewWindow>true</NewWindow>
+    </Link>
+  </ContentSection>
+</ContentSectionData>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ContentSectionData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="opencms://system/modules/alkacon.mercury.template/schemas/section.xsd">
+  <ContentSection language="en">
+    <Title><![CDATA[Content with customized CSS formatting]]></Title>
+    <Text name="Text0">
+      <links/>
+      <content><![CDATA[<p>This content has been given the special CSS customization <strong>my-special-css</strong> in the element settings. This makes the background blue and adds padding to the edges.</p>
+<p>This selector is defined in the CSS file <code>/mercury-examples/custom-demo/custom.css</code>.</p>]]></content>
+    </Text>
+    <Link>
+      <Text><![CDATA[Show CSS file]]></Text>
+      <URI>
+        <link internal="true" type="WEAK">
+          <target><![CDATA[/sites/default/mercury-examples/custom-demo/custom.css]]></target>
+          <uuid>4cddd347-af22-11f0-ab05-0242ac11002b</uuid>
+        </link>
+      </URI>
+      <NewWindow>true</NewWindow>
+    </Link>
+  </ContentSection>
+</ContentSectionData>

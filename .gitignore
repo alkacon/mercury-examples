@@ -3,3 +3,4 @@ build/
 /.idea
 /.vscode/
 /module-export.sh
+.DS_Store

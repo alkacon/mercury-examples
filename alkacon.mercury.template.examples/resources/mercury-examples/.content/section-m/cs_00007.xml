@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ContentSectionData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="opencms://system/modules/alkacon.mercury.template/schemas/section.xsd">
+  <ContentSection language="en">
+    <Title><![CDATA[Example icon box]]></Title>
+    <Text name="Text0">
+      <links/>
+      <content><![CDATA[<p>This box has the main theme color as background color.</p>]]></content>
+    </Text>
+    <Link>
+      <Text><![CDATA[Example page]]></Text>
+      <URI>
+        <link internal="true" type="WEAK">
+          <target><![CDATA[/sites/default/mercury-examples/theme-demo/]]></target>
+          <uuid>0e63db3c-b3d0-11f0-aab5-0242ac11002b</uuid>
+        </link>
+      </URI>
+    </Link>
+  </ContentSection>
+</ContentSectionData>
