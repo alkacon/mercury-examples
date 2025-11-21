@@ -16,7 +16,7 @@ module.exports = {
              to: npmConfig.resourcePath('fonts/')
          },
          {
-            from: '../ebk-portal-fonts/',
+            from: '../demo-fonts/',
             to: '../fonts/'
         }]
      })

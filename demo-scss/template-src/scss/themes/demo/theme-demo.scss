@@ -78,7 +78,7 @@ $nav-mobile-side-content-move:  true !default;
 $nav-header-ver-padding:        5px !default;
 
 // Footer
-$foot-top-bg-color:             $purple-darker;
+$foot-top-bg-color:             darken($main-theme, 15%);
 $foot-sub-bg-color:             $grey-lighter !default;
 
 $social-links-bg:               $grey-light !default;
