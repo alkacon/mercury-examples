@@ -14,8 +14,7 @@ Follow the Opencms website dev blog article for a detailed description how to wo
 ### Theme SCSS example ###
 
 This example shows how to develop an individual SCSS theme for the Mercury template with Vite. The necessary files are located in the demo-scss/ subfolder.
-
-[https://www.opencms.org/en/article/Create-your-custom-theme-for-the-Mercury-template](https://www.opencms.org/en/article/Create-your-custom-theme-for-the-Mercury-template)
+See the OpenCms website for a detailed description how to work with this example: [https://www.opencms.org/en/article/Create-your-custom-theme-for-the-Mercury-template](https://www.opencms.org/en/article/Create-your-custom-theme-for-the-Mercury-template)
 
 ## License ##
 
